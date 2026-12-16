@@ -1,0 +1,4 @@
+person_id,person_sk,name,branch_name,plan,valid_from,valid_to,is_current,change_count
+576,611,üzv_576,Nəsimi,standart,2026-01-01,2026-06-01,False,2
+576,612,üzv_576,Nəsimi,premium,2026-06-01,2026-10-01,False,2
+576,613,üzv_576,Binəqədi,premium,2026-10-01,,True,2

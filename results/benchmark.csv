@@ -1,0 +1,6 @@
+query,median_before_ms,median_after_ms
+01_monthly_branch,2.986,
+02_monthly_top3,6.112,6.586
+03_monthly_growth,4.602,
+04_unused_items,1.386,
+05_scd_revenue,4.564,

@@ -2,3 +2,4 @@ __pycache__/
 .venv/
 *.duckdb
 *.duckdb.wal
+data/live-results/
