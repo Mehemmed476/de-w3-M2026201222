@@ -7,6 +7,8 @@ from tempfile import TemporaryDirectory
 
 from sqlalchemy import URL, create_engine, text
 
+from scd import person_versions
+
 
 ROOT = Path(__file__).resolve().parent
 TABLES = ("dim_branch", "dim_person", "dim_item", "dim_date", "fact_event")
@@ -31,13 +33,13 @@ def load_database(sid, source, target):
     people = read_rows(source, "people", sid)
     items = read_rows(source, "items", sid)
     events = read_rows(source, "events", sid)
+    changes = read_rows(source, "changes", sid)
     event_dates = [date.fromisoformat(row["event_date"]) for row in events]
     first_day, last_day = min(event_dates), max(event_dates)
-    names = sorted({row["branch"] for row in people + events})
+    names = sorted({row["branch"] for row in people + events} |
+                   {row["new_branch"] for row in changes})
     branches = {name: key for key, name in enumerate(names, 1)}
-    versions = [dict(person_sk=key, person_id=int(row["person_id"]), name=row["name"],
-                     branch_id=branches[row["branch"]], plan=row["plan"], valid_from=first_day,
-                     valid_to=None, is_current=True) for key, row in enumerate(people, 1)]
+    versions = person_versions(people, changes, branches, first_day)
 
     target.parent.mkdir(parents=True, exist_ok=True)
     with TemporaryDirectory(dir=target.parent) as staging:
